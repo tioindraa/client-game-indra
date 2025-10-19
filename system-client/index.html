@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndraGaming - Platform Game Digital</title>
+    <style>
+        :root {
+            --primary: #171a21;
+            --secondary: #1b2838;
+            --accent: #66c0f4;
+            --text: #c7d5e0;
+            --text-light: #8f98a0;
+            --card-bg: #2a475e;
+            --hover: #3c6a91;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--secondary);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .search-bar {
+            display: flex;
+            flex: 0 1 500px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            background-color: #316282;
+            border: none;
+            border-radius: 3px 0 0 3px;
+            color: white;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: #8f98a0;
+        }
+        
+        .search-bar button {
+            padding: 10px 15px;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 0 3px 3px 0;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            background-color: #5c7e10;
+            border: none;
+            border-radius: 2px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-install {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(23, 26, 33, 0.8), rgba(23, 26, 33, 0.8)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-light);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 3px;
+            color: var(--text);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--hover);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .game-info {
+            padding: 1rem;
+        }
+        
+        .game-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .game-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .game-rating {
+            color: #beee11;
+            font-weight: bold;
+        }
+        
+        .game-platforms {
+            display: flex;
+            gap: 5px;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .platform-tag {
+            background-color: var(--hover);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 2rem;
+            color: #ff4444;
+            font-size: 1.2rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+        
+        .page-btn {
+            padding: 8px 15px;
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 3px;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        .page-btn.active {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+        
+        .page-btn:hover:not(.active) {
+            background-color: var(--hover);
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <span>IndraGaming</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Cari game...">
+                <button id="search-btn">Cari</button>
+            </div>
+            <div class="user-actions">
+                <button class="btn">Login</button>
+                <button class="btn btn-install">Install IndraGaming</button>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>Temukan Game Terbaik untuk Dimainkan</h1>
+            <p>Jelajahi ribuan game dari berbagai genre dan temukan pengalaman gaming terbaru yang sesuai dengan selera Anda.</p>
+            <button class="btn btn-install" id="explore-btn">Jelajahi Katalog</button>
+        </section>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-genre="all">Semua</button>
+            <button class="filter-btn" data-genre="action">Aksi</button>
+            <button class="filter-btn" data-genre="adventure">Petualangan</button>
+            <button class="filter-btn" data-genre="role-playing-games-rpg">RPG</button>
+            <button class="filter-btn" data-genme="strategy">Strategi</button>
+            <button class="filter-btn" data-genre="sports">Olahraga</button>
+        </div>
+        
+        <div id="games-container" class="games-grid">
+            <div class="loading">Memuat game...</div>
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination akan dimuat di sini -->
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 IndraGaming. Semua hak dilindungi.</p>
+        <p>Platform distribusi game digital terkemuka.</p>
+    </footer>
+
+    <script>
+        // GANTI DENGAN API KEY ANDA DARI RAWG.io
+        const API_KEY = 'ee5efe0996ba429da59eeec995fec0d8';
+        const BASE_URL = 'https://api.rawg.io/api/games';
+        
+        // State aplikasi
+        let currentPage = 1;
+        let currentSearch = '';
+        let currentGenre = 'all';
+        let totalPages = 1;
+
+        // Data game contoh (sebagai fallback jika API tidak tersedia)
+        const fallbackGames = [
+            {
+                id: 1,
+                name: "Cyberpunk 2077",
+                background_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                rating: 4.2,
+                released: "2020-12-10",
+                platforms: [{ platform: { name: "PC" } }, { platform: { name: "PS5" } }, { platform: { name: "Xbox" } }],
+                genres: [{ name: "RPG" }]
+            },
+            {
+                id: 2,
+                name: "The Witcher 3: Wild Hunt",
+                background_image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                rating: 4.9,
+                released: "2015-05-19",
+                platforms: [{ platform: { name: "PC" } }, { platform: { name: "PS4" } }, { platform: { name: "Xbox" } }],
+                genres: [{ name: "RPG" }]
+            }
+        ];
+
+        // Fungsi untuk membangun URL API
+        function buildApiUrl(page = 1, search = '', genre = '') {
+            let url = `${BASE_URL}?key=${API_KEY}&page=${page}&page_size=12`;
+            
+            if (search) {
+                url += `&search=${encodeURIComponent(search)}`;
+            }
+            
+            if (genre && genre !== 'all') {
+                url += `&genres=${genre}`;
+            }
+            
+            // Tambahkan parameter ordering untuk hasil yang lebih baik
+            url += '&ordering=-rating';
+            
+            return url;
+        }
+
+        // Fungsi untuk memuat data game dari API
+        async function loadGames(page = 1, search = '', genre = '') {
+            const gamesContainer = document.getElementById('games-container');
+            gamesContainer.innerHTML = '<div class="loading">Memuat game...</div>';
+            
+            try {
+                // Jika API key belum diganti, gunakan fallback
+                if (API_KEY === 'YOUR_RAWG_API_KEY_HERE') {
+                    throw new Error('API key belum diatur');
+                }
+                
+                const url = buildApiUrl(page, search, genre);
+                console.log('Fetching from:', url); // Untuk debugging
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Simpan informasi pagination
+                currentPage = page;
+                currentSearch = search;
+                currentGenre = genre;
+                totalPages = Math.min(10, Math.ceil(data.count / 12)); // Batasi maksimal 10 halaman
+                
+                displayGames(data.results);
+                setupPagination(data.count, page);
+                
+            } catch (error) {
+                console.error('Error mengambil data game:', error);
+                // Jika API gagal, gunakan data fallback
+                gamesContainer.innerHTML = '<div class="error">Gagal memuat data. Menampilkan game contoh...</div>';
+                setTimeout(() => {
+                    displayGames(fallbackGames);
+                    setupPagination(fallbackGames.length, 1);
+                }, 2000);
+            }
+        }
+
+        // Fungsi untuk menampilkan game
+        function displayGames(games) {
+            const gamesContainer = document.getElementById('games-container');
+            gamesContainer.innerHTML = '';
+            
+            if (!games || games.length === 0) {
+                gamesContainer.innerHTML = '<div class="error">Tidak ada game yang ditemukan.</div>';
+                return;
+            }
+            
+            games.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.addEventListener('click', () => {
+                    alert(`Detail untuk: ${game.name}\nRating: ${game.rating}\nTanggal Rilis: ${game.released}`);
+                });
+                
+                const platforms = game.platforms ? 
+                    game.platforms.slice(0, 3).map(p => p.platform.name) : ['PC'];
+                
+                const genres = game.genres ? 
+                    game.genres.map(g => g.name).join(', ') : 'Aksi';
+                
+                gameCard.innerHTML = `
+                    <img src="${game.background_image || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'}" 
+                         alt="${game.name}" class="game-image"
+                         onerror="this.src='https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'">
+                    <div class="game-info">
+                        <h3 class="game-title">${game.name}</h3>
+                        <p class="game-description">
+                            Dirilis: ${game.released || 'Tidak diketahui'}<br>
+                            Genre: ${genres}
+                        </p>
+                        <div class="game-meta">
+                            <span class="game-rating">⭐ ${game.rating || 'N/A'}/5</span>
+                            <span>${game.released ? new Date(game.released).getFullYear() : 'N/A'}</span>
+                        </div>
+                        <div class="game-platforms">
+                            ${platforms.map(platform => 
+                                `<span class="platform-tag">${platform}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                gamesContainer.appendChild(gameCard);
+            });
+        }
+
+        // Fungsi untuk setup pagination
+        function setupPagination(totalItems, currentPage) {
+            const paginationContainer = document.getElementById('pagination');
+            paginationContainer.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            // Tombol Previous
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn';
+                prevBtn.textContent = '← Previous';
+                prevBtn.addEventListener('click', () => {
+                    loadGames(currentPage - 1, currentSearch, currentGenre);
+                });
+                paginationContainer.appendChild(prevBtn);
+            }
+            
+            // Tombol halaman
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    loadGames(i, currentSearch, currentGenre);
+                });
+                paginationContainer.appendChild(pageBtn);
+            }
+            
+            // Tombol Next
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn';
+                nextBtn.textContent = 'Next →';
+                nextBtn.addEventListener('click', () => {
+                    loadGames(currentPage + 1, currentSearch, currentGenre);
+                });
+                paginationContainer.appendChild(nextBtn);
+            }
+        }
+
+        // Fungsi untuk filter game berdasarkan genre
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const genre = button.getAttribute('data-genre');
+                    
+                    // Hapus kelas active dari semua tombol
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Tambahkan kelas active ke tombol yang diklik
+                    button.classList.add('active');
+                    
+                    // Load game dengan genre yang dipilih
+                    loadGames(1, currentSearch, genre);
+                });
+            });
+        }
+
+        // Fungsi untuk pencarian game
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-btn');
+            
+            const performSearch = () => {
+                const query = searchInput.value.trim();
+                loadGames(1, query, currentGenre);
+            };
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // Fungsi untuk tombol explore
+        function setupExploreButton() {
+            const exploreBtn = document.getElementById('explore-btn');
+            exploreBtn.addEventListener('click', () => {
+                document.getElementById('search-input').value = '';
+                loadGames(1, '', 'all');
+                
+                // Reset filter buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-genre') === 'all') {
+                        btn.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Inisialisasi aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGames();
+            setupFilters();
+            setupSearch();
+            setupExploreButton();
+        });
+    </script>
+</body>
+</html>
